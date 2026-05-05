@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interwar Europe · Master Index</title>
+<style>
+:root{
+  --bg:#020617; --card:#111827; --soft:#1e293b; --text:#f8fafc;
+  --accent:#38bdf8; --gold:#facc15; --ok:#22c55e; --bad:#ef4444;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(180deg,#020617,#0f172a);color:var(--text)}
+header{padding:30px 20px;text-align:center;background:#020617;border-bottom:3px solid var(--accent)}
+h1{margin:0;color:var(--gold);font-size:clamp(30px,5vw,56px)}
+h2{color:var(--accent);margin-top:0}
+.wrap{width:min(1200px,96vw);margin:auto;padding:22px}
+.hero{background:linear-gradient(135deg,#0f172a,#172554);border:1px solid #334155;border-radius:26px;padding:24px;margin:20px 0;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid #334155;border-radius:22px;padding:18px;box-shadow:0 10px 28px #0007}
+.card:hover{transform:translateY(-3px);transition:.2s;border-color:var(--accent)}
+.btn{display:inline-block;text-decoration:none;background:var(--accent);color:#00111f;padding:11px 15px;border-radius:12px;font-weight:bold;margin:5px;border:0;cursor:pointer}
+.btn.gold{background:var(--gold)}
+.btn.red{background:#fb7185;color:#26040a}
+.small{color:#cbd5e1;font-size:15px}
+img{width:100%;border-radius:18px;border:1px solid #334155;background:#0f172a}
+.memory{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.hidden{display:none}
+.question{font-size:20px;font-weight:bold;margin:12px 0}
+.feedback{font-weight:bold;min-height:28px;margin-top:8px}
+.ok{color:#86efac}.bad{color:#fca5a5}.hint{color:#fde68a}
+.scorebar{position:sticky;top:0;z-index:10;background:#020617;border-bottom:2px solid #334155;text-align:center;padding:10px}
+.badge{display:inline-block;background:#172554;border:1px solid #38bdf8;padding:7px 11px;border-radius:999px;margin:3px;font-weight:bold}
+.timeline{display:flex;gap:10px;overflow:auto;padding:10px 0}
+.year{min-width:210px;background:#0f172a;border:1px solid #334155;border-radius:16px;padding:14px}
+.year b{color:var(--gold);font-size:24px}
+kbd{background:#0f172a;border:1px solid #475569;border-radius:8px;padding:3px 6px}
+footer{text-align:center;color:#94a3b8;padding:30px}
+</style>
+</head>
+<body>
+
+<div class="scorebar">
+<span class="badge">Visual score: <span id="score">0</span>/<span id="total">0</span></span>
+<span class="badge">Grade: <span id="grade">0</span>/10</span>
+<span class="badge" id="rank">Rank: Start</span>
+</div>
+
+<header>
+<h1>INTERWAR EUROPE · MASTER INDEX</h1>
+<p>Visual memory · Exam mode · Boss Battle · Perfect 10 training</p>
+</header>
+
+<div class="wrap">
+
+<section class="hero">
+<h2>Choose your training path</h2>
+<p>This page connects your units and adds visual memory activities for the final exam.</p>
+<div class="grid">
+  <div class="card"><h3>Point 1</h3><p>WWI crisis and economic consequences.</p><a class="btn" href="point1.html">Open Point 1</a></div>
+  <div class="card"><h3>Points 2 & 3</h3><p>Roaring 20s, Wall Street Crash and Depression.</p><a class="btn" href="point2-3.html">Open Points 2 & 3</a></div>
+  <div class="card"><h3>Point 4</h3><p>Authoritarianism, Fascism and Nazism.</p><a class="btn" href="point4.html">Open Point 4</a></div>
+  <div class="card"><h3>Exam Master</h3><p>Three progressive tests to get a 10.</p><a class="btn gold" href="exam-master.html">Open Exam Master</a></div>
+</div>
+<p class="small">Rename your existing files with these names or edit the links above.</p>
+</section>
+
+<section class="card">
+<h2>Memory Wall · Look, connect and remember</h2>
+<div class="memory">
+  <div><img src="images/wallstreet_crash.png"><button class="btn" onclick="ask('Wall Street Crash','Crash 1929')">Practise</button></div>
+  <div><img src="images/unemployment.png"><button class="btn" onclick="ask('Great Depression','Unemployment')">Practise</button></div>
+  <div><img src="images/hyperinflation.png"><button class="btn" onclick="ask('Hyperinflation','Germany 1923')">Practise</button></div>
+  <div><img src="images/mussolini.png"><button class="btn" onclick="ask('Mussolini','Il Duce')">Practise</button></div>
+  <div><img src="images/hitler.png"><button class="btn" onclick="ask('Hitler','Der Führer')">Practise</button></div>
+  <div><img src="images/propaganda.png"><button class="btn" onclick="ask('Propaganda','Control minds')">Practise</button></div>
+  <div><img src="images/blackshirts.png"><button class="btn" onclick="ask('Blackshirts','Fascist violence')">Practise</button></div>
+  <div><img src="images/march_on_rome.png"><button class="btn" onclick="ask('March on Rome','Italy 1922')">Practise</button></div>
+  <div><img src="images/stalinism.png"><button class="btn" onclick="ask('Stalinism','USSR control')">Practise</button></div>
+  <div><img src="images/timeline.png"><button class="btn" onclick="ask('Timeline','Key dates')">Practise</button></div>
+</div>
+<div id="visualBox" class="card hidden"></div>
+</section>
+
+<section class="card">
+<h2>Timeline Mode</h2>
+<p>Read the chain aloud in your mind. Then answer the mini questions.</p>
+<div class="timeline">
+<div class="year"><b>1919</b><br>Weimar Republic starts in Germany.</div>
+<div class="year"><b>1922</b><br>March on Rome. Mussolini becomes Prime Minister.</div>
+<div class="year"><b>1923</b><br>Hyperinflation in Germany. Hitler writes Mein Kampf in prison.</div>
+<div class="year"><b>1929</b><br>Wall Street Crash and Great Depression.</div>
+<div class="year"><b>1933</b><br>Hitler becomes Chancellor. Democracy is dead.</div>
+</div>
+<div id="timelineQuiz"></div>
+</section>
+
+<section class="card">
+<h2>Last Night Before Exam · 20 essential questions</h2>
+<p>These are the minimum ideas for a pass and the base for a higher mark.</p>
+<div id="lastNight"></div>
+</section>
+
+<section class="card">
+<h2>Boss Battle · Perfect 10 Challenge</h2>
+<p>You must connect images, dates, leaders and consequences.</p>
+<div id="boss"></div>
+</section>
+
+<section class="card">
+<h2>Final model answer</h2>
+<p><b>Totalitarian regimes</b> appeared in Europe in the 1920s and 1930s. They rejected democracy and political pluralism. Power was concentrated in one leader and one ruling party. They used propaganda, repression and secret police to control society.</p>
+<p><b>In Italy, Fascism grew</b> because the Great War created economic and social problems, and the middle and upper classes feared a communist revolution. Mussolini used the Blackshirts and the March on Rome in 1922 to gain power. He became <i>Il Duce</i>.</p>
+<p><b>In Germany, Nazism grew</b> because the Weimar Republic was weak, the Treaty of Versailles was seen as unfair, hyperinflation destroyed savings, and the Depression caused mass unemployment. Hitler became Chancellor in 1933 and became <i>Der Führer</i>.</p>
+</section>
+
+</div>
+
+<footer>MASTER INDEX · Designed for visual memory, progressive learning and exam confidence.</footer>
+
+<script>
+let score=0,total=0,done={};
+function update(){
+ document.getElementById("score").textContent=score;
+ document.getElementById("total").textContent=total;
+ let g=total?((score/total)*10).toFixed(1):"0";
+ document.getElementById("grade").textContent=g;
+ let r="Start";
+ if(g>=5) r="Rank: Pass";
+ if(g>=7) r="Rank: Strong";
+ if(g>=9) r="Rank: Perfect 10";
+ document.getElementById("rank").textContent=r;
+}
+function check(id, ok, explanation){
+ if(done[id]) return;
+ done[id]=true; total++;
+ const fb=document.getElementById("fb"+id);
+ if(ok){score++; fb.innerHTML="<span class='ok'>✔ Correct. "+explanation+"</span>";}
+ else{fb.innerHTML="<span class='bad'>✘ Review this. "+explanation+"</span>";}
+ update();
+}
+function mcq(container,id,q,opts,correct,explain){
+ let h="<div class='card'><div class='question'>"+q+"</div>";
+ opts.forEach((o,i)=>h+=`<button class="btn" onclick="check('${id}',${i===correct},'${explain.replaceAll("'","\'")}')">${o}</button>`);
+ h+=`<div id="fb${id}" class="feedback"></div></div>`;
+ document.getElementById(container).insertAdjacentHTML("beforeend",h);
+}
+function ask(concept,key){
+ const box=document.getElementById("visualBox");
+ box.classList.remove("hidden");
+ box.innerHTML=`<h2>Visual question</h2>
+ <p class="question">What should you remember from this image?</p>
+ <button class="btn" onclick="check('v${concept}',true,'${concept} → ${key}')">${concept} → ${key}</button>
+ <button class="btn red" onclick="check('v${concept}b',false,'Correct association: ${concept} → ${key}')">Different concept</button>
+ <p class="hint">Memory trick: image + keyword + date = stronger exam memory.</p>
+ <div id="fbv${concept}" class="feedback"></div><div id="fbv${concept}b" class="feedback"></div>`;
+ box.scrollIntoView({behavior:'smooth'});
+}
+
+const last=[
+["l1","What happened in 1929?",["Wall Street Crash","March on Rome","Weimar Republic"],0,"1929 = Wall Street Crash."],
+["l2","Who was Il Duce?",["Mussolini","Hitler","Stalin"],0,"Mussolini was Il Duce."],
+["l3","Who was Der Führer?",["Hitler","Mussolini","Roosevelt"],0,"Hitler was Der Führer."],
+["l4","What did totalitarian regimes reject?",["Democracy and pluralism","Propaganda","Repression"],0,"They rejected democracy and political pluralism."],
+["l5","What did propaganda do?",["Glorified the leader","Created free elections","Protected opposition"],0,"It glorified the leader."],
+["l6","Who supported Mussolini with violence?",["Blackshirts","Gestapo","Tcheka"],0,"Blackshirts used violence."],
+["l7","What happened in October 1922?",["March on Rome","Crack of 29","Hitler Chancellor"],0,"March on Rome = October 1922."],
+["l8","What was Germany's democratic government called?",["Weimar Republic","NSDAP","OVRA"],0,"Weimar Republic was democratic."],
+["l9","What happened in Germany in 1923?",["Hyperinflation","Roaring 20s","Cold War"],0,"Prices rose and money lost value."],
+["l10","What book did Hitler write?",["Mein Kampf","The Capital","The Prince"],0,"He wrote Mein Kampf in prison."],
+["l11","What was the Nazi Party?",["NSDAP","OVRA","UNO"],0,"NSDAP = Nazi Party."],
+["l12","What did the Treaty of Versailles seem to many Germans?",["Unfair","Excellent","Irrelevant"],0,"Many Germans rejected it."],
+["l13","What did the Depression cause?",["Unemployment","Prosperity","Free elections"],0,"Millions lost jobs."],
+["l14","Who offered Hitler the post of Chancellor?",["Hindenburg","Mussolini","Stalin"],0,"Hindenburg appointed Hitler."],
+["l15","When did Hitler become Chancellor?",["1933","1919","1922"],0,"1933 is essential."],
+["l16","What is one ruling party?",["Only one powerful party","Many free parties","No leader"],0,"No real pluralism."],
+["l17","How was opposition treated?",["Eliminated","Protected","Elected"],0,"Opposition was repressed."],
+["l18","What is hyperinflation?",["Prices rise extremely fast","Prices disappear","Jobs increase"],0,"Money loses value."],
+["l19","Which secret police was German?",["Gestapo","OVRA","Tcheka"],0,"Gestapo = Germany."],
+["l20","Best final chain:",["Crisis → fear → dictatorships","Prosperity → democracy → peace","Jazz → cinema → elections"],0,"Crisis and fear helped dictatorships."]
+];
+last.forEach(x=>mcq("lastNight",...x));
+
+const timeline=[
+["t1","Put the date with the event: Weimar Republic.",["1919","1929","1933"],0,"Weimar Republic started in 1919."],
+["t2","Put the date with the event: March on Rome.",["1922","1923","1933"],0,"March on Rome happened in 1922."],
+["t3","Put the date with the event: Wall Street Crash.",["1929","1919","1922"],0,"Wall Street Crash happened in 1929."],
+["t4","Put the date with the event: Hitler Chancellor.",["1933","1914","1920"],0,"Hitler became Chancellor in 1933."]
+];
+timeline.forEach(x=>mcq("timelineQuiz",...x));
+
+const boss=[
+["b1","Choose the strongest exam chain for Italy.",["Great War problems → fear of communism → Blackshirts → March on Rome → dictatorship","Great War → jazz → cinema → democracy","Wall Street → Roosevelt → New Deal"],0,"This gives causes, support, event and consequence."],
+["b2","Choose the strongest exam chain for Germany.",["Versailles resentment → hyperinflation → Depression → unemployment → Hitler Chancellor","Prosperity → democracy → pluralism","Mussolini → Blackshirts → Rome"],0,"This explains why Nazism grew."],
+["b3","Best definition of totalitarianism.",["One leader and one party control politics, economy and society","A system with free elections","A period of economic prosperity"],0,"This is complete and exam-ready."],
+["b4","Best comparison.",["Mussolini = Il Duce / Hitler = Der Führer","Mussolini = Der Führer / Hitler = Il Duce","Both defended pluralism"],0,"Titles must be memorised correctly."],
+["b5","Best conclusion.",["Economic crisis, fear and weak democracies helped dictatorships rise.","The 1930s were only peaceful.","Dictatorships protected democracy."],0,"This conclusion links the whole unit."]
+];
+boss.forEach(x=>mcq("boss",...x));
+</script>
+</body>
+</html>
